@@ -776,7 +776,7 @@ class ClinicalAgentGraph:
     def _evidence_gather_node(self, state: ClinicalState) -> dict[str, Any]:
         history = state.get("conversation_history", [])
         # Run initial evidence bundle on Turn 0; skip redundant mid-turn re-runs until synthesis
-        if state.get("citations") and (
+        if state.get("evidence_turns_snapshot") is not None and (
             state.get("force_diagnose")
             or (0 < len(history) < self.settings.max_follow_up_questions and state.get("mode") != "autonomous")
         ):

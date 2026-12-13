@@ -10,9 +10,9 @@ jobs:
   lint-test-triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
@@ -24,7 +24,7 @@ jobs:
       - name: Lint with Ruff
         run: ruff check src tests
 
-      - name: Run unit & integration tests (without 1.34GB LFS DB)
+      - name: Run unit & integration tests
         run: pytest -v -k "not recovered_chroma and not mcp_textbook"
 
       - name: Run 30-vignette Emergency Triage Benchmark

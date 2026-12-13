@@ -162,6 +162,7 @@ def test_final_synthesis_triggers_pubmed_for_top_bayesian_hypothesis(tmp_path):
     icd.resolve_best_code = lambda cond: "G43.109" if "migraine" in cond.lower() else ""
     tools = ClinicalToolRegistry(retriever=HybridMedicalRetriever(cfg, enable_dense=False), icd10=icd)
     tools.openfda.fetch_drug_label = lambda d: {}
+    tools.research.search_clinical_evidence = lambda q, max_results=4, fetch_top_page=True: ""
 
     pubmed_queries = []
     tools.pubmed.search = lambda q, max_results=3: (
