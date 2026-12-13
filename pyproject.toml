@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baymax-clinical"
+version = "3.0.0"
+description = "BAYMAX v3.0 — Agentic Clinical Decision Support & Personal Health Intelligence Platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [
+    { name = "Harish Ganesh" }
+]
+dependencies = [
+    "langgraph>=0.2.60",
+    "langchain-core>=0.3.30",
+    "langchain-ollama>=0.2.3",
+    "langchain-chroma>=0.2.0",
+    "chromadb>=0.6.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.4.0",
+    "httpx>=0.27.0",
+    "rich>=13.9.0",
+    "typer>=0.12.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "mcp>=1.2.0",
+    "pypdf>=5.0.0",
+    "numpy>=1.26.0",
+    "ddgs>=7.0.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "faster-whisper>=1.1.0",
+    "pyttsx3>=2.98",
+    "SpeechRecognition>=3.12.0",
+    "sounddevice>=0.5.0",
+]
+cloud = [
+    "langchain-openai>=0.2.0",
+    "langchain-google-genai>=2.0.0",
+]
+eval = [
+    "scikit-learn>=1.5.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "respx>=0.21.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+baymax = "baymax.cli.app:main"
+baymax-monitor = "baymax.cli.monitor:main"
+baymax-mcp = "baymax.mcp_server.server:main"
+baymax-api = "baymax.gateway.api:main"
+baymax-eval = "baymax.eval.benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+ignore = ["BLE001", "B008"]
+

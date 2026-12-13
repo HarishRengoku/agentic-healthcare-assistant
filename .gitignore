@@ -2,6 +2,21 @@
 .idea/
 __pycache__/
 *.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.env
 *.log
 voice_interactions.json
 .DS_Store
+
+# Runtime workspace data (keep workspace/SOUL.md tracked)
+workspace/patients/
+workspace/baymax_cases.sqlite3
+workspace/heartbeats.sqlite3
+workspace/live_trace.jsonl
+eval_reports/
+Medical textbooks/
+medical_langchain_db/
